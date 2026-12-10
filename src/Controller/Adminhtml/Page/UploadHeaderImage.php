@@ -15,6 +15,9 @@ use Magento\Framework\Controller\ResultInterface;
 
 class UploadHeaderImage extends Action
 {
+    public const ADMIN_RESOURCE = 'Emico_AttributeLanding::Page_save';
+    public const ADMIN_RESOURCE_UPDATE = 'Emico_AttributeLanding::Page_update';
+
     /**
      * @param Context $context
      * @param ImageUploader $imageUploader
@@ -24,6 +27,17 @@ class UploadHeaderImage extends Action
         private readonly ImageUploader $imageUploader
     ) {
         parent::__construct($context);
+    }
+
+    /**
+     * Images can be uploaded while creating (Page_save) or updating (Page_update) a page
+     *
+     * @return bool
+     */
+    protected function _isAllowed()
+    {
+        return $this->_authorization->isAllowed(self::ADMIN_RESOURCE)
+            || $this->_authorization->isAllowed(self::ADMIN_RESOURCE_UPDATE);
     }
 
     /**

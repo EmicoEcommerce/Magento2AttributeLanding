@@ -16,6 +16,8 @@ use Magento\Framework\View\Result\PageFactory;
 
 class Duplicate extends Page
 {
+    public const ADMIN_RESOURCE = 'Emico_AttributeLanding::Page_save';
+
     /**
      * @var PageFactory
      */

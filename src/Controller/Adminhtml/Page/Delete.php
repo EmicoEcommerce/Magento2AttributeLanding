@@ -9,6 +9,8 @@ use Magento\Backend\App\Action\Context;
 
 class Delete extends Page
 {
+    public const ADMIN_RESOURCE = 'Emico_AttributeLanding::Page_delete';
+
     /**
      * @var LandingPageRepositoryInterface
      */

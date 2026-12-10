@@ -8,6 +8,8 @@ use Magento\Backend\Model\View\Result\ForwardFactory;
 
 class NewAction extends Page
 {
+    public const ADMIN_RESOURCE = 'Emico_AttributeLanding::Page_save';
+
     /** @phpstan-ignore-next-line */
     protected $resultForwardFactory;
 
