@@ -17,6 +17,9 @@ use Magento\Framework\Exception\NoSuchEntityException;
 
 class Save extends Action
 {
+    public const ADMIN_RESOURCE = 'Emico_AttributeLanding::Page_save';
+    public const ADMIN_RESOURCE_UPDATE = 'Emico_AttributeLanding::Page_update';
+
     /**
      * @var DataPersistorInterface
      */
@@ -56,6 +59,18 @@ class Save extends Action
         $this->landingPageRepository = $landingPageRepository;
         $this->dataObjectHelper = $dataObjectHelper;
         $this->landingPageFactory = $landingPageFactory;
+    }
+
+    /**
+     * Creating a page requires Page_save, updating an existing page requires Page_update
+     *
+     * @return bool
+     */
+    protected function _isAllowed()
+    {
+        $resource = $this->getRequest()->getParam('page_id') ? self::ADMIN_RESOURCE_UPDATE : self::ADMIN_RESOURCE;
+
+        return $this->_authorization->isAllowed($resource);
     }
 
     /**
