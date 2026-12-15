@@ -15,6 +15,8 @@ use Magento\Framework\Exception\NoSuchEntityException;
 
 class Save extends Action
 {
+    public const ADMIN_RESOURCE = 'Emico_AttributeLanding::overviewpage_management';
+
     /**
      * @var DataPersistorInterface
      */
