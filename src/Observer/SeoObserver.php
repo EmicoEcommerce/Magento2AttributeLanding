@@ -8,6 +8,7 @@
 namespace Emico\AttributeLanding\Observer;
 
 use Emico\AttributeLanding\Api\Data\LandingPageInterface;
+use Emico\AttributeLanding\Api\UrlRewriteGeneratorInterface;
 use Emico\AttributeLanding\Model\LandingPageContext;
 use Magento\Catalog\Api\CategoryRepositoryInterface;
 use Magento\Catalog\Block\Category\View as LandingPageView;
@@ -142,7 +143,22 @@ class SeoObserver implements ObserverInterface
         }
 
         /** @phpstan-ignore-next-line */
-        return $this->storeManager->getStore()->getUrl('', ['_direct' => $landingPage->getUrlPath()]);
+        return $this->storeManager->getStore()->getUrl('', ['_direct' => $this->getRequestPath($landingPage)]);
+    }
+
+    /**
+     * Use the URL rewrite request path so the canonical includes the configured category URL suffix.
+     *
+     * @param LandingPageInterface $landingPage
+     * @return string|null
+     */
+    private function getRequestPath(LandingPageInterface $landingPage): ?string
+    {
+        if (!$landingPage instanceof UrlRewriteGeneratorInterface) {
+            return $landingPage->getUrlPath();
+        }
+
+        return $landingPage->getUrlRewriteRequestPath();
     }
 
     /**
