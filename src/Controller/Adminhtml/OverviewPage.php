@@ -9,6 +9,7 @@ use Magento\Backend\Model\View\Result\Page;
 abstract class OverviewPage extends Action
 {
     public const ADMIN_MENU_RESOURCE = 'Emico_AttributeLanding::overviewpage_management';
+    public const ADMIN_RESOURCE = 'Emico_AttributeLanding::overviewpage_management';
 
     /**
      * @param Context $context
